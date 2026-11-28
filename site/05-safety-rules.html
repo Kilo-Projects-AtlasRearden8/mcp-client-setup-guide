@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Safety Rules &mdash; MCP Client Setup Guide</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<h1>Safety Rules for MCP Connections</h1>
+<p>MCP gives an AI assistant access to your computer. Use these rules to stay safe.</p>
+</header>
+<nav>
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="00-overview.html">Overview</a></li>
+<li><a href="01-claude-desktop.html">Claude Desktop</a></li>
+<li><a href="02-vscode.html">VS Code</a></li>
+<li><a href="03-cursor.html">Cursor</a></li>
+<li><a href="04-testing-tools.html">Testing Your Tools</a></li>
+<li><a href="connection-worksheet.html">Connection Worksheet</a></li>
+</ul>
+</nav>
+<main>
+<h2>Rule 1: Only share folders you are comfortable with an AI reading</h2>
+<p>An MCP filesystem server can read every file inside the folder you point it at. Do not point it at:</p>
+<ul>
+<li>Your entire user folder or hard drive</li>
+<li>Folders with passwords, tax returns, IDs, or medical records</li>
+<li>Folders containing other people's private information</li>
+</ul>
+<p>Create a dedicated folder for MCP experiments and put only practice files in it.</p>
+<h2>Rule 2: Read the permission prompt before clicking Allow</h2>
+<p>The first time a tool runs, your client should ask for permission. Read what it asks. If it requests access to something you did not expect, click Deny and check your config.</p>
+<h2>Rule 3: Do not paste secrets into config files</h2>
+<p>MCP config files are plain text. Never put API keys, passwords, or personal identification numbers in them. If a guide tells you to paste a secret into a config file, do not follow it.</p>
+<h2>Rule 4: Only install servers from sources you trust</h2>
+<p>The official MCP servers from modelcontextprotocol.org are a good starting point. Before installing a random server from a forum or social media, check who published it and what it can access. Remember: an MCP server runs code on your computer.</p>
+<h2>Rule 5: Keep your client and servers updated</h2>
+<p>Outdated software can have security bugs. Update Node.js, Claude Desktop, VS Code, Cursor, and MCP server packages regularly.</p>
+<h2>Rule 6: This is education, not medical or professional advice</h2>
+<p>If you are a healthcare worker using this guide, remember that AI assistants are not a substitute for clinical judgment. Do not enter real patient data into MCP-connected assistants. This guide is for learning how the tools work.</p>
+<h2>Rule 7: Turn off servers when you are done experimenting</h2>
+<p>When you finish a practice session, remove the server from your config or quit the client. Fewer active connections means less risk.</p>
+<h2>Quick checklist</h2>
+<ul>
+<li>I am sharing a dedicated practice folder, not my whole computer</li>
+<li>No passwords or secrets are in any config file</li>
+<li>I read permission prompts before clicking Allow</li>
+<li>I installed servers from trusted sources</li>
+<li>I know how to remove a server from my config</li>
+</ul>
+<h2>Credit</h2>
+<p>Written and published by Asdale Dynamics, LLC.</p>
+</main>
+<footer>
+<p>Written and published by Asdale Dynamics, LLC.</p>
+</footer>
+</body>
+</html>

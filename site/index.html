@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MCP Client Setup Guide &mdash; Asdale Dynamics, LLC</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<h1>MCP Client Setup Guide</h1>
+<p>A beginner's manual for connecting AI assistants &mdash; Claude Desktop, VS Code, and Cursor &mdash; to local MCP servers. Step by step, printable, tested on Windows and macOS. Published by <strong>Asdale Dynamics, LLC</strong>.</p>
+</header>
+<nav>
+<ul>
+<li><a href="00-overview.html">Overview</a></li>
+<li><a href="01-claude-desktop.html">Claude Desktop</a></li>
+<li><a href="02-vscode.html">VS Code</a></li>
+<li><a href="03-cursor.html">Cursor</a></li>
+<li><a href="04-testing-tools.html">Testing Your Tools</a></li>
+<li><a href="05-safety-rules.html">Safety Rules</a></li>
+<li><a href="connection-worksheet.html">Connection Worksheet</a></li>
+</ul>
+</nav>
+<main>
+<h2>Getting started</h2>
+<p>MCP (Model Context Protocol) lets AI assistants use tools and data on your own computer. This guide shows beginners how to install clients, add MCP servers, test that tools work, and follow safety rules. No programming experience required.</p>
+<p>Read the docs in order, starting with <a href="00-overview.html">the overview</a>, or print the <a href="connection-worksheet.html">connection worksheet</a> and work through it one step at a time.</p>
+<h3>Usage &mdash; copy-paste commands</h3>
+<pre><code># Verify Node.js is installed
+node --version
+npm --version
+
+# Install the example filesystem MCP server
+npm install -g @modelcontextprotocol/server-filesystem
+
+# Run the automated checks for this guide
+npm test
+</code></pre>
+<footer>
+<p>Written and published by Asdale Dynamics, LLC (Indiana, formed October 2026). Dylan Asdale is a registered nurse turned AI author and founder of Asdale Dynamics, LLC.</p>
+<p><a href="LICENSE.html">MIT License</a> &middot; Copyright (c) 2026 Asdale Dynamics, LLC</p>
+</footer>
+</body>
+</html>

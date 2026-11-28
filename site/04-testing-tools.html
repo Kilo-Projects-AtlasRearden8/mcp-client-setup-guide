@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Testing Your Tools &mdash; MCP Client Setup Guide</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<h1>Testing Your MCP Tools</h1>
+<p>Verify that each connection actually works before you rely on it.</p>
+</header>
+<nav>
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="00-overview.html">Overview</a></li>
+<li><a href="01-claude-desktop.html">Claude Desktop</a></li>
+<li><a href="02-vscode.html">VS Code</a></li>
+<li><a href="03-cursor.html">Cursor</a></li>
+<li><a href="05-safety-rules.html">Safety Rules</a></li>
+<li><a href="connection-worksheet.html">Connection Worksheet</a></li>
+</ul>
+</nav>
+<main>
+<h2>Why testing matters</h2>
+<p>An MCP server can be installed and listed in your config without actually working. Path typos, permission issues, and missing Node.js installations are common. A two-minute test prevents confusion later.</p>
+<h2>The standard test</h2>
+<p>For every client you set up (<a href="01-claude-desktop.html">Claude Desktop</a>, <a href="02-vscode.html">VS Code</a>, or <a href="03-cursor.html">Cursor</a>):</p>
+<ol>
+<li>Start a new chat.</li>
+<li>Send a message that uses a local tool, for example:</li>
+</ol>
+<pre><code>List the files in my mcp-files folder.
+</code></pre>
+<ol start="3">
+<li>Watch for a permission prompt. The first time, the assistant should ask whether it may use the filesystem tool. Click Allow.</li>
+<li>Confirm the assistant returns a real list of files from your folder, not an error or a made-up answer.</li>
+</ol>
+<h2>What a pass looks like</h2>
+<p>A passing test shows:</p>
+<ul>
+<li>A permission dialog appears (first run only)</li>
+<li>The assistant names actual files in your chosen folder</li>
+<li>No error messages about "server not found" or "command not found"</li>
+</ul>
+<h2>What a fail looks like</h2>
+<ul>
+<li>The assistant says it cannot find the tool</li>
+<li>An error mentions <code>ENOENT</code>, <code>command not found</code>, or a path problem</li>
+<li>The assistant invents a file list instead of reading your folder</li>
+</ul>
+<p>If the test fails, revisit the troubleshooting table in that client's chapter.</p>
+<h2>Testing more than one server</h2>
+<p>If you add multiple MCP servers, repeat the standard test for each one, using a task that matches the server (for example, a database server should be tested with a query, not a file list).</p>
+<h2>Testing after changes</h2>
+<p>Re-run the standard test whenever you:</p>
+<ul>
+<li>Edit the config or settings file</li>
+<li>Move or rename the shared folder</li>
+<li>Update Node.js, the client, or the MCP server package</li>
+<li>Restore your computer from a backup</li>
+</ul>
+<h2>Record your results</h2>
+<p>Fill in the test results in the <a href="connection-worksheet.html">connection worksheet</a> for each client and each server. A dated pass/fail record makes it easy to notice when something breaks.</p>
+<h2>Credit</h2>
+<p>Written and published by Asdale Dynamics, LLC.</p>
+</main>
+<footer>
+<p>Written and published by Asdale Dynamics, LLC.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Desktop Setup &mdash; MCP Client Setup Guide</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<h1>Claude Desktop Setup</h1>
+<p>Connect Claude Desktop to a local MCP server, step by step.</p>
+</header>
+<nav>
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="00-overview.html">Overview</a></li>
+<li><a href="02-vscode.html">VS Code</a></li>
+<li><a href="03-cursor.html">Cursor</a></li>
+<li><a href="04-testing-tools.html">Testing Your Tools</a></li>
+<li><a href="05-safety-rules.html">Safety Rules</a></li>
+<li><a href="connection-worksheet.html">Connection Worksheet</a></li>
+</ul>
+</nav>
+<main>
+<h2>What this chapter covers</h2>
+<ol>
+<li>Install Claude Desktop</li>
+<li>Install an MCP server (we use the official filesystem server as the example)</li>
+<li>Find or create the Claude Desktop config file</li>
+<li>Add the server to the config</li>
+<li>Restart Claude Desktop and test a tool</li>
+</ol>
+<p>This chapter uses the <a href="https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem" target="_blank" rel="noopener">official filesystem MCP server</a> as the working example because it is safe, local, and easy to verify.</p>
+<h2>Step 1: Install Claude Desktop</h2>
+<ol>
+<li>Go to claude.ai/download in your web browser.</li>
+<li>Download Claude Desktop for Windows or macOS.</li>
+<li>Open the installer and follow the prompts.</li>
+<li>Sign in with your Anthropic account when it opens.</li>
+</ol>
+<p>If you already have Claude Desktop installed, open it and check for updates before continuing.</p>
+<h2>Step 2: Install the filesystem MCP server</h2>
+<p>MCP servers are usually Node.js packages. You install them with npm, which comes with Node.js.</p>
+<h3>Install Node.js (if you do not have it)</h3>
+<ol>
+<li>Go to nodejs.org and download the LTS installer for Windows or macOS.</li>
+<li>Run the installer and accept the defaults.</li>
+<li>Open a new terminal and type:</li>
+</ol>
+<pre><code>node --version
+</code></pre>
+<p>You should see a version number like <code>v22.x.x</code>. If you see an error, restart your terminal and try again.</p>
+<h3>Install the filesystem server</h3>
+<p>In your terminal, run:</p>
+<pre><code>npm install -g @modelcontextprotocol/server-filesystem
+</code></pre>
+<p>The <code>-g</code> flag installs it globally so Claude Desktop can find it. Wait for the install to finish. You should see a message like <code>added 1 package</code>.</p>
+<h2>Step 3: Choose a folder to share</h2>
+<p>Decide which folder on your computer Claude Desktop should be allowed to read. For this example, create a folder:</p>
+<ul>
+<li>Windows: <code>C:\Users\YourName\claude-mcp-files</code></li>
+<li>macOS: <code>/Users/YourName/claude-mcp-files</code></li>
+</ul>
+<p>Put a few text files in it so you have something to test with later.</p>
+<h2>Step 4: Find or create the config file</h2>
+<p>Claude Desktop reads MCP server settings from a JSON config file.</p>
+<ul>
+<li>Windows: <code>%APPDATA%\Claude\claude_desktop_config.json</code> &mdash; full path example: <code>C:\Users\YourName\AppData\Roaming\Claude\claude_desktop_config.json</code></li>
+<li>macOS: <code>~/Library/Application Support/Claude/claude_desktop_config.json</code> &mdash; full path example: <code>/Users/YourName/Library/Application Support/Claude/claude_desktop_config.json</code></li>
+</ul>
+<p><strong>On Windows:</strong> press Windows key + R, type <code>%APPDATA%\Claude</code>, and press Enter. If the folder does not exist, create it. If <code>claude_desktop_config.json</code> does not exist, create a new text file named <code>claude_desktop_config.json</code>.</p>
+<p><strong>On macOS:</strong> open Terminal and run:</p>
+<pre><code>mkdir -p "$HOME/Library/Application Support/Claude"
+</code></pre>
+<p>If <code>claude_desktop_config.json</code> does not exist, create it in that folder.</p>
+<h2>Step 5: Add the filesystem server to the config</h2>
+<p>Open <code>claude_desktop_config.json</code> in a text editor (Notepad on Windows, TextEdit on macOS &mdash; make sure TextEdit is in plain-text mode).</p>
+<p>Replace the entire contents with:</p>
+<pre><code>{
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "/Users/YourName/claude-mcp-files"
+      ]
+    }
+  }
+}
+</code></pre>
+<p><strong>Important edits:</strong></p>
+<ul>
+<li>Replace <code>/Users/YourName/claude-mcp-files</code> with the full path to the folder you created in Step 3.</li>
+<li>On Windows, use forward slashes or double backslashes in JSON paths, for example: <code>"C:/Users/YourName/claude-mcp-files"</code> or <code>"C:\\Users\\YourName\\claude-mcp-files"</code>.</li>
+<li>Do not add comments inside the JSON file. JSON does not allow comments, and Claude Desktop will ignore the file if it contains them.</li>
+</ul>
+<p>Save the file.</p>
+<h2>Step 6: Restart Claude Desktop</h2>
+<ol>
+<li>Fully quit Claude Desktop (Quit on macOS, or close the window and make sure it is not running in the tray on Windows).</li>
+<li>Open Claude Desktop again.</li>
+</ol>
+<h2>Step 7: Test that the tool works</h2>
+<ol>
+<li>Start a new chat in Claude Desktop.</li>
+<li>Look for a small hammer or tool icon in the message input area, or send a message like: <code>List the files in my claude-mcp-files folder.</code></li>
+<li>If the connection works, Claude Desktop will ask for permission to use the filesystem tool. Click Allow.</li>
+<li>You should see a list of the files in your folder.</li>
+</ol>
+<p>If nothing happens, see the troubleshooting table below.</p>
+<h2>Troubleshooting</h2>
+<table>
+<tr><th>Problem</th><th>Likely cause</th><th>Fix</th></tr>
+<tr><td>Claude Desktop does not show the tool</td><td>Config file is in the wrong folder</td><td>Verify the path in Step 4 matches your operating system</td></tr>
+<tr><td>Error starting server</td><td>Typo in the config JSON</td><td>Open the file and check for missing commas, quotes, or brackets</td></tr>
+<tr><td>Permission denied on a folder</td><td>The folder path is wrong or inaccessible</td><td>Point the config at a folder you own, such as inside your user folder</td></tr>
+<tr><td><code>npx</code> not found</td><td>Node.js is not installed or not on your PATH</td><td>Reinstall Node.js LTS and open a new terminal</td></tr>
+</table>
+<h2>What to put in your worksheet</h2>
+<p>After you finish this chapter, fill in the Claude Desktop section of the <a href="connection-worksheet.html">connection worksheet</a>:</p>
+<ul>
+<li>Config file path</li>
+<li>Server command</li>
+<li>Folder you shared</li>
+<li>Test result (pass/fail)</li>
+</ul>
+<h2>Credit</h2>
+<p>Written and published by Asdale Dynamics, LLC.</p>
+</main>
+<footer>
+<p>Written and published by Asdale Dynamics, LLC.</p>
+</footer>
+</body>
+</html>

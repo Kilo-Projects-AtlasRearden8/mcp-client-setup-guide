@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Connection Worksheet &mdash; MCP Client Setup Guide</title>
+<link rel="stylesheet" href="style.css">
+<style>
+input, textarea { width: 100%; box-sizing: border-box; padding: 6px; margin: 6px 0; border: 1px solid #cbd5e1; border-radius: 4px; font-size: 0.95rem; }
+label { display: block; margin: 10px 0 4px; font-weight: 600; }
+.fieldset { border: 1px solid #cbd5e1; border-radius: 8px; padding: 14px; margin: 16px 0; }
+.legend { font-weight: 700; font-size: 1.1rem; margin-bottom: 10px; }
+table { width: 100%; }
+th, td { padding: 8px 10px; }
+td input { width: 100%; border: none; background: transparent; padding: 2px; }
+@media print { input, textarea { border: 1px solid #94a3b8; background: #fff; } }
+</style>
+</head>
+<body>
+<header>
+<h1>MCP Connection Worksheet</h1>
+<p>Print this page and fill it in as you work through the guide. Keep it near your computer for reference.</p>
+</header>
+<nav>
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="00-overview.html">Overview</a></li>
+<li><a href="01-claude-desktop.html">Claude Desktop</a></li>
+<li><a href="02-vscode.html">VS Code</a></li>
+<li><a href="03-cursor.html">Cursor</a></li>
+<li><a href="04-testing-tools.html">Testing Your Tools</a></li>
+<li><a href="05-safety-rules.html">Safety Rules</a></li>
+</ul>
+</nav>
+<main>
+<form>
+<p><label>Name: <input type="text"></label> &nbsp;&nbsp; <label>Date: <input type="text"></label></p>
+<p><label>Computer:</label> <label><input type="checkbox"> Windows</label> &nbsp; <label><input type="checkbox"> macOS</label></p>
+
+<div class="fieldset">
+<div class="legend">1. Prerequisites</div>
+<label><input type="checkbox"> Claude Desktop installed (chapter 01)</label>
+<label><input type="checkbox"> VS Code installed (chapter 02)</label>
+<label><input type="checkbox"> Cursor installed (chapter 03)</label>
+<label><input type="checkbox"> Node.js installed (<code>node --version</code> shows a version number)</label>
+<label><input type="checkbox"> Safety rules read (chapter 05)</label>
+</div>
+
+<div class="fieldset">
+<div class="legend">2. Claude Desktop</div>
+<label>Config file path: <input type="text"></label>
+<label>Server command: <input type="text"></label>
+<label>Shared folder: <input type="text"></label>
+<label>Test result: <input type="checkbox"> Pass &nbsp; <input type="checkbox"> Fail</label>
+<label>Notes: <textarea rows="2"></textarea></label>
+</div>
+
+<div class="fieldset">
+<div class="legend">3. VS Code</div>
+<label>Settings file path: <input type="text"></label>
+<label>Server command: <input type="text"></label>
+<label>Shared folder: <input type="text"></label>
+<label>Test result: <input type="checkbox"> Pass &nbsp; <input type="checkbox"> Fail</label>
+<label>Notes: <textarea rows="2"></textarea></label>
+</div>
+
+<div class="fieldset">
+<div class="legend">4. Cursor</div>
+<label>Settings file path: <input type="text"></label>
+<label>Server command: <input type="text"></label>
+<label>Shared folder: <input type="text"></label>
+<label>Test result: <input type="checkbox"> Pass &nbsp; <input type="checkbox"> Fail</label>
+<label>Notes: <textarea rows="2"></textarea></label>
+</div>
+
+<div class="fieldset">
+<div class="legend">5. Test results summary</div>
+<table>
+<tr><th>Client</th><th>Server</th><th>Folder</th><th>Date</th><th>Pass/Fail</th></tr>
+<tr><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+<tr><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+<tr><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+</table>
+</div>
+
+<div class="fieldset">
+<div class="legend">6. Safety checklist</div>
+<label><input type="checkbox"> I am sharing a dedicated practice folder</label>
+<label><input type="checkbox"> No passwords or secrets in config files</label>
+<label><input type="checkbox"> I read permission prompts before clicking Allow</label>
+<label><input type="checkbox"> I installed servers from trusted sources</label>
+<label><input type="checkbox"> I know how to remove a server from my config</label>
+</div>
+</form>
+<h2>Credit</h2>
+<p>Written and published by Asdale Dynamics, LLC.</p>
+</main>
+<footer>
+<p>Written and published by Asdale Dynamics, LLC.</p>
+</footer>
+</body>
+</html>

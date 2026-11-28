@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cursor Setup &mdash; MCP Client Setup Guide</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<h1>Cursor Setup</h1>
+<p>Connect Cursor to a local MCP server, step by step.</p>
+</header>
+<nav>
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="00-overview.html">Overview</a></li>
+<li><a href="01-claude-desktop.html">Claude Desktop</a></li>
+<li><a href="02-vscode.html">VS Code</a></li>
+<li><a href="04-testing-tools.html">Testing Your Tools</a></li>
+<li><a href="05-safety-rules.html">Safety Rules</a></li>
+<li><a href="connection-worksheet.html">Connection Worksheet</a></li>
+</ul>
+</nav>
+<main>
+<h2>What this chapter covers</h2>
+<ol>
+<li>Install Cursor</li>
+<li>Open Cursor's MCP settings</li>
+<li>Add an MCP server to the settings</li>
+<li>Restart Cursor and test a tool</li>
+</ol>
+<p>Cursor is an AI-first code editor based on VS Code. It has built-in MCP support, so you do not need to install a separate extension.</p>
+<p>This chapter uses the official filesystem MCP server as the working example, same as the <a href="01-claude-desktop.html">Claude Desktop</a> and <a href="02-vscode.html">VS Code</a> chapters.</p>
+<h2>Step 1: Install Cursor</h2>
+<ol>
+<li>Go to cursor.com in your web browser.</li>
+<li>Download Cursor for Windows or macOS.</li>
+<li>Open the installer and follow the prompts.</li>
+<li>Sign in or create an account when Cursor opens.</li>
+</ol>
+<p>If you already have Cursor, update it to the latest version.</p>
+<h2>Step 2: Open Cursor's MCP settings</h2>
+<ol>
+<li>Open Cursor.</li>
+<li>Open Settings: the gear icon in the sidebar, or press <code>Ctrl+,</code> (Windows) / <code>Cmd+,</code> (macOS).</li>
+<li>In the settings search box, type <code>mcp</code>.</li>
+<li>Look for the MCP section (sometimes under Features &gt; MCP).</li>
+</ol>
+<h2>Step 3: Choose a folder to share</h2>
+<p>Decide which folder Cursor's MCP server should be allowed to read. Create a folder:</p>
+<ul>
+<li>Windows: <code>C:\Users\YourName\cursor-mcp-files</code></li>
+<li>macOS: <code>/Users/YourName/cursor-mcp-files</code></li>
+</ul>
+<p>Put a few text files in it for testing. Open that folder in Cursor: File &gt; Open Folder, then select the folder.</p>
+<h2>Step 4: Add the server to Cursor's MCP settings</h2>
+<p>Cursor stores MCP server configs in a JSON settings file. In the MCP settings section, click <strong>Edit JSON</strong> or <strong>Add server</strong>.</p>
+<p>Add an entry like this:</p>
+<pre><code>"mcp": {
+  "servers": {
+    "filesystem": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "/Users/YourName/cursor-mcp-files"
+      ]
+    }
+  }
+}
+</code></pre>
+<p><strong>Important edits:</strong></p>
+<ul>
+<li>Replace <code>/Users/YourName/cursor-mcp-files</code> with the full path to the folder you opened in Step 3.</li>
+<li>On Windows, use forward slashes: <code>"C:/Users/YourName/cursor-mcp-files"</code>.</li>
+<li>Make sure the JSON is valid &mdash; no trailing commas, no comments.</li>
+</ul>
+<p>Save the settings.</p>
+<h2>Step 5: Restart Cursor</h2>
+<ol>
+<li>Fully quit Cursor (Quit on macOS; on Windows, make sure it is not running in the tray).</li>
+<li>Open Cursor again.</li>
+</ol>
+<h2>Step 6: Test that the tool works</h2>
+<ol>
+<li>Open the Chat panel in Cursor (the chat icon in the sidebar).</li>
+<li>Start a new chat and send a message like: <code>List the files in my cursor-mcp-files folder.</code></li>
+<li>If the connection works, Cursor will ask for permission to use the filesystem tool. Click Allow.</li>
+<li>You should see a list of the files in your folder.</li>
+</ol>
+<h2>Troubleshooting</h2>
+<table>
+<tr><th>Problem</th><th>Likely cause</th><th>Fix</th></tr>
+<tr><td>No MCP section in settings</td><td>Outdated Cursor version</td><td>Update Cursor from cursor.com</td></tr>
+<tr><td>Tool does not appear</td><td>Settings not saved or Cursor not restarted</td><td>Save settings and fully quit and reopen Cursor</td></tr>
+<tr><td>Permission denied</td><td>Folder path is wrong</td><td>Point the config at a folder inside your user directory</td></tr>
+<tr><td><code>npx</code> not found</td><td>Node.js not installed</td><td>Install Node.js LTS from nodejs.org</td></tr>
+</table>
+<h2>What to put in your worksheet</h2>
+<p>After you finish this chapter, fill in the Cursor section of the <a href="connection-worksheet.html">connection worksheet</a>:</p>
+<ul>
+<li>Settings file path</li>
+<li>Server command</li>
+<li>Folder you shared</li>
+<li>Test result (pass/fail)</li>
+</ul>
+<h2>Credit</h2>
+<p>Written and published by Asdale Dynamics, LLC.</p>
+</main>
+<footer>
+<p>Written and published by Asdale Dynamics, LLC.</p>
+</footer>
+</body>
+</html>

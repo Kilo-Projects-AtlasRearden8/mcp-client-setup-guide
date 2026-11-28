@@ -1,0 +1,14 @@
+{
+  "name": "mcp-client-setup-guide",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Beginner manual for connecting AI assistants to local MCP servers (Claude Desktop, VS Code, Cursor). By Asdale Dynamics, LLC.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test tests/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "file:///workspace/kilo-lab/mcp-client-setup-guide"
+  }
+}
